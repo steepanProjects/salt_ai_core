@@ -1,0 +1,42 @@
+name: "SALT AI Core"
+version: "2.0.0"
+slug: "salt_ai_core"
+description: "SALT personal AI assistant: persistent conversations, LangGraph orchestration, local SQLite memory"
+url: "https://example.com/salt-ai-core"
+arch:
+  - amd64
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_title: "SALT Chat"
+panel_icon: "mdi:robot-outline"
+panel_admin: false
+watchdog: "http://[HOST]:8099/api/health"
+options:
+  provider: "groq"
+  groq_api_key: ""
+  groq_model: "llama-3.3-70b-versatile"
+  system_prompt: ""
+  request_timeout_seconds: 120
+  history_limit: 20
+  summary_threshold: 40
+  max_message_chars: 8000
+  rate_limit_requests: 20
+  rate_limit_window_seconds: 60
+  memory_extraction: "heuristic"
+  memory_limit: 8
+schema:
+  provider: "list(groq)"
+  groq_api_key: "password"
+  groq_model: "list(llama-3.3-70b-versatile|llama-3.1-8b-instant|openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b)"
+  system_prompt: "str"
+  request_timeout_seconds: "int(5,600)"
+  history_limit: "int(2,100)"
+  summary_threshold: "int(10,500)"
+  max_message_chars: "int(500,64000)"
+  rate_limit_requests: "int(1,1000)"
+  rate_limit_window_seconds: "int(5,3600)"
+  memory_extraction: "list(heuristic|off)"
+  memory_limit: "int(1,50)"

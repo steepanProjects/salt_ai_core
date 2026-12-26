@@ -1,0 +1,13 @@
+{
+  "provider": "groq",
+  "groq_api_key": "gsk_REPLACE_WITH_YOUR_GROQ_KEY",
+  "groq_model": "llama-3.3-70b-versatile",
+  "system_prompt": "",
+  "request_timeout_seconds": 120,
+  "history_limit": 30,
+  "max_message_chars": 8000,
+  "rate_limit_requests": 20,
+  "rate_limit_window_seconds": 60,
+  "memory_extraction": "heuristic",
+  "memory_limit": 8
+}

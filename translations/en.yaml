@@ -1,0 +1,37 @@
+configuration:
+  provider:
+    name: AI provider
+    description: Which AI backend SALT uses. Groq in Phase 2.
+  groq_api_key:
+    name: Groq API key
+    description: Server-side key from console.groq.com. Never exposed to the browser.
+  groq_model:
+    name: Groq model
+    description: "llama-3.3-70b-versatile: best quality; llama-3.1-8b-instant: fastest; openai/gpt-oss-120b: strong all-rounder; openai/gpt-oss-20b: cheapest; qwen/qwen3.8-27b: preview. Full list at console.groq.com/docs/models."
+  system_prompt:
+    name: System instructions
+    description: How SALT should behave. Leave empty for the built-in multilingual prompt.
+  request_timeout_seconds:
+    name: Request timeout (seconds)
+    description: How long to wait for the AI provider before failing.
+  history_limit:
+    name: Recent turns sent to AI
+    description: How many recent messages are included in each request. Older turns are covered by the conversation summary.
+  summary_threshold:
+    name: Summarisation threshold
+    description: Summarise the conversation after this many messages. Keeps the context window small.
+  max_message_chars:
+    name: Maximum message length (characters)
+    description: Reject messages longer than this.
+  rate_limit_requests:
+    name: Rate limit requests
+    description: Requests per source allowed within the rate limit window.
+  rate_limit_window_seconds:
+    name: Rate limit window (seconds)
+    description: Time window for the per-source rate limit.
+  memory_extraction:
+    name: Memory extraction
+    description: "heuristic: automatically store important statements from the user. off: never store anything."
+  memory_limit:
+    name: Memories injected per message
+    description: Maximum long-term memories included with each request.

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SALT Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div class="brand-text">
+          <span class="brand-name">SALT</span>
+          <span class="brand-sub">AI Assistant</span>
+        </div>
+      </div>
+
+      <button class="new-chat" id="new-chat" type="button">
+        <span class="icon">＋</span> New conversation
+      </button>
+
+      <nav class="history" id="history" aria-label="Conversations"></nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </aside>
+
+    <main class="chat" id="chat-panel">
+      <header class="chat-header">
+        <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-label="Toggle conversations">☰</button>
+        <h1 id="chat-title">SALT Chat</h1>
+        <span class="header-pill" id="header-pill"></span>
+        <button class="memories-btn" id="memories-btn" type="button"
+                title="Manage memories">🧠</button>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-mark">S</div>
+          <h2>வணக்கம் · Hello</h2>
+          <p>Ask SALT anything — in English, தமிழ், or Thanglish.</p>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="composer-input" rows="1"
+                    placeholder="Message SALT… (Enter to send, Shift+Enter for a new line)"
+                    autocomplete="off" spellcheck="false"></textarea>
+          <button id="send" type="button" class="send" aria-label="Send">➤</button>
+        </div>
+        <div class="composer-hint" id="composer-hint">Streaming replies keep your language and script.</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Markdown + sanitizer loaded from CDN; app.js degrades safely to
+       escaped plain-text rendering when the CDN is unavailable. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+  <script src="memories.js"></script>
+</body>
+</html>
